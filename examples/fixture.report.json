@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "baseline_finish": 15,
+    "scenario_finish": 12,
+    "time_saved": 3,
+    "deadline_slack": 1
+  },
+  "details": {
+    "base": [
+      {
+        "id": "Data",
+        "start": 0,
+        "end": 4,
+        "duration": 4,
+        "deadline_slack": -2
+      },
+      {
+        "id": "Train",
+        "start": 4,
+        "end": 13,
+        "duration": 9,
+        "deadline_slack": -2
+      },
+      {
+        "id": "Review",
+        "start": 4,
+        "end": 10,
+        "duration": 6,
+        "deadline_slack": 1
+      },
+      {
+        "id": "Release",
+        "start": 13,
+        "end": 15,
+        "duration": 2,
+        "deadline_slack": -2
+      }
+    ],
+    "scenario": [
+      {
+        "id": "Data",
+        "start": 0,
+        "end": 4,
+        "duration": 4,
+        "deadline_slack": 1
+      },
+      {
+        "id": "Train",
+        "start": 4,
+        "end": 8.5,
+        "duration": 4.5,
+        "deadline_slack": 2.5
+      },
+      {
+        "id": "Review",
+        "start": 4,
+        "end": 10,
+        "duration": 6,
+        "deadline_slack": 1
+      },
+      {
+        "id": "Release",
+        "start": 10,
+        "end": 12,
+        "duration": 2,
+        "deadline_slack": 1
+      }
+    ],
+    "target": "Train",
+    "deadline": 13
+  },
+  "artifact": null
+}
