@@ -1,0 +1,1 @@
+{"tasks": [{"id": "Data", "duration": 4, "deps": []}, {"id": "Train", "duration": 9, "deps": ["Data"]}, {"id": "Review", "duration": 6, "deps": ["Data"]}, {"id": "Release", "duration": 2, "deps": ["Train", "Review"]}], "target": "Review", "deadline": 13}
