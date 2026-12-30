@@ -8,11 +8,11 @@
     <style>
       :root {
         color-scheme: dark;
-        --accent: #ffcc80;
+        --accent: #c8baff;
         --muted: #b9c8d9;
-        --edge: #32475f;
-        --surface: #132538;
-        --base: #091524;
+        --edge: color-mix(in srgb, var(--accent) 24%, var(--base));
+        --surface: #191c36;
+        --base: #101528;
       }
       * {
         box-sizing: border-box;
@@ -20,7 +20,8 @@
       body {
         margin: 0;
         color: #f4f8ff;
-        background: var(--base);
+        background: radial-gradient(90vw 75vh at 13% -15%, var(--surface), var(--base));
+        min-height: 100vh;
         font:
           16px/1.5 system-ui,
           "Microsoft YaHei UI",
@@ -51,24 +52,44 @@
         min-width: 0;
         overflow-wrap: anywhere;
       }
-      em {
-        display: inline-flex;
-        align-items: end;
-        gap: 3px;
-        height: 25px;
+      .brand svg {
+        width: 32px;
+        height: 32px;
+        flex: none;
       }
-      i {
+      .rate {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      select {
+        font: inherit;
+        background: var(--surface);
+        color: inherit;
+        border: 1px solid var(--edge);
+        border-radius: 6px;
+        padding: 10px 11px;
+      }
+      select:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .scrub {
+        height: 3px;
+        background: var(--edge);
+        margin: 6px 0 0;
+        overflow: hidden;
+        border-radius: 6px;
+      }
+      #played {
         display: block;
+        transform-origin: 0;
+        transform: scaleX(0);
+        height: 100%;
         background: var(--accent);
-        height: 12px;
-        width: 5px;
-        border-radius: 3px;
-      }
-      i:nth-child(2) {
-        height: 18px;
-      }
-      i:last-child {
-        height: 24px;
       }
       header strong {
         font-size: clamp(18px, 2.3vw, 24px);
@@ -211,10 +232,10 @@
         grid-template-columns: 50px 1fr;
         text-align: left;
         padding: 10px 12px;
-        background: #0f2032;
+        background: color-mix(in srgb, var(--surface) 60%, var(--base));
       }
       li button[aria-current="true"] {
-        background: #193047;
+        background: color-mix(in srgb, var(--accent) 13%, var(--base));
         border-color: var(--accent);
       }
       time {
@@ -285,9 +306,23 @@
     <main>
       <header>
         <div class="brand">
-          <em aria-hidden="true"><i></i><i></i><i></i></em><strong>DeadlineSlackCanvas</strong>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="72"
+            height="72"
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="#C8BAFF"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.3"
+            aria-hidden="true"
+          >
+            <path d="M5 7h10M10 16h14M16 25h12" stroke-width="4" />
+            <path d="M21 3v26" stroke-width="1.6" stroke-dasharray="2 4" /></svg
+          ><strong>DeadlineSlackCanvas</strong>
         </div>
-        <span>Project planning / <span lang="zh-CN">项目排期</span> · 1080p · 31.7 s</span>
+        <span>Project planning / <span lang="zh-CN">项目排期</span> · 1080p · 37.6 s</span>
       </header>
       <h1>Which task can actually rescue a late schedule?</h1>
       <p class="question" lang="zh-CN">压缩哪项任务才能按时交付？</p>
@@ -302,6 +337,7 @@
             ></video
             ><button type="button" id="posterplay" aria-label="Play from GitHub / 在线观看"></button>
           </div>
+          <div aria-hidden="true" class="scrub"><span id="played"></span></div>
           <nav aria-label="Playback / 播放">
             <button type="button" id="play">
               Play from GitHub / <span lang="zh-CN">在线播放</span>
@@ -310,6 +346,14 @@
               >Open local MP4 / <span lang="zh-CN">选取本地视频</span
               ><input type="file" accept="video/mp4,.mp4" id="local"
             /></label>
+            <label class="rate"
+              >Speed / 倍速<select id="speed">
+                <option value=".75">0.75×</option>
+                <option value="1" selected>1×</option>
+                <option value="1.25">1.25×</option>
+                <option value="1.5">1.5×</option>
+              </select></label
+            >
           </nav>
           <small id="note" role="status"
             >Play or choose a chapter to stream from GitHub. You can also open the downloaded MP4
@@ -336,32 +380,38 @@
               </button>
             </li>
             <li>
-              <button type="button" data-start="10.5">
-                <time datetime="PT10.5S">00:10</time
+              <button type="button" data-start="10.6">
+                <time datetime="PT10.6S">00:10</time
                 ><span>Move the duration multiplier from 1× to 0.5×.</span
                 ><span lang="zh-CN">将训练时长倍率从 1× 调至 0.5×。</span>
               </button>
             </li>
             <li>
-              <button type="button" data-start="14.7">
-                <time datetime="PT14.7S">00:14</time
+              <button type="button" data-start="15.0">
+                <time datetime="PT15.0S">00:15</time
                 ><span>The finish moves to 12. Review now limits how much more time can be saved.</span
                 ><span lang="zh-CN">完成时间提前到 12。现在，评审环节限制了进一步提速的空间。</span>
               </button>
             </li>
             <li>
-              <button type="button" data-start="20.7">
-                <time datetime="PT20.7S">00:20</time
+              <button type="button" data-start="21.0">
+                <time datetime="PT21.0S">00:21</time
                 ><span>What if only Review can be shortened? Switch to Example B.</span
                 ><span lang="zh-CN">如果只能压缩评审时间呢？切换到示例 B。</span>
               </button>
             </li>
             <li>
-              <button type="button" data-start="25.6">
-                <time datetime="PT25.6S">00:25</time
-                ><span
-                  >Even zero review time leaves a gap of 2. Export the constraint for replanning.</span
-                ><span lang="zh-CN">即使评审耗时降到零，仍会晚 2 个单位。导出约束，重新排期。</span>
+              <button type="button" data-start="25.9">
+                <time datetime="PT25.9S">00:25</time
+                ><span>Cut Review to zero. Training still takes nine units and blocks release.</span
+                ><span lang="zh-CN">把评审用时降为零。训练仍需要 9 个时间单位，阻碍了如期发布。</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-start="31.5">
+                <time datetime="PT31.5S">00:31</time
+                ><span>Even with no review time the gap is 2. Save the constraint for replanning.</span
+                ><span lang="zh-CN">评审耗时为零，仍会晚 2 个单位。导出约束，重新排期。</span>
               </button>
             </li>
           </ol>
@@ -371,23 +421,23 @@
         <div>
           <a
             id="mp4"
-            href="https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-slack-canvas-demo.mp4"
-            >MP4 · 2.9 MB</a
+            href="https://github.com/llwwx/DeadlineSlackCanvas/releases/download/showcase-20261230/deadline-slack-canvas-demo.mp4"
+            >MP4 · 3.2 MB</a
           >
           <a
-            href="https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-slack-canvas-demo.vtt"
+            href="https://github.com/llwwx/DeadlineSlackCanvas/releases/download/showcase-20261230/deadline-slack-canvas-demo.vtt"
             >Captions / <span lang="zh-CN">字幕</span></a
           ><a
-            href="https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-plan.json"
+            href="https://github.com/llwwx/DeadlineSlackCanvas/releases/download/showcase-20261230/deadline-plan.json"
             >Output / <span lang="zh-CN">导出结果</span></a
           >
-          <a href="https://github.com/llwwx/DeadlineSlackCanvas/releases/tag/demo-20261230"
+          <a href="https://github.com/llwwx/DeadlineSlackCanvas/releases/tag/showcase-20261230"
             >Release / <span lang="zh-CN">发布页</span></a
           >
         </div>
         <a
-          href="https://github.com/llwwx/DeadlineSlackCanvas/commit/3b0b5b4d7aa0c39f165b4c1eb5b3e2261d63540f"
-          >3b0b5b4d7a</a
+          href="https://github.com/llwwx/DeadlineSlackCanvas/commit/d8504cb78ff81932c161f56185792a94b57f87da"
+          >d8504cb78f</a
         >
       </footer>
     </main>
@@ -414,7 +464,18 @@
           "无法播放时，请下载 MP4，再选取本地视频。",
         );
       }
+      const rate = find("#speed");
+      function updateRate() {
+        player.defaultPlaybackRate = player.playbackRate = Number(rate.value);
+      }
+      rate.addEventListener("change", updateRate);
+      player.addEventListener("loadedmetadata", updateRate);
       function selectChapter() {
+        const fraction =
+          Number.isFinite(player.duration) && player.duration > 0
+            ? Math.min(1, player.currentTime / player.duration)
+            : 0;
+        find("#played").style.transform = "scaleX(" + fraction + ")";
         let current = 0;
         chapters.forEach((el, i) => {
           if (player.currentTime + 0.005 >= Number(el.dataset.start)) current = i;
@@ -461,10 +522,10 @@
         const version = ++sequence;
         pick.value = "";
         try {
-          if (file.size !== 2943171) throw new Error();
+          if (file.size !== 3222598) throw new Error();
           const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
           const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
-          if (hex !== "cee235ef12491e8dade6319f37c117bcf90e04494bbb5c5a83ffe8db91a3c875")
+          if (hex !== "ca36f5de94bda42d064cb9e7d2d74f496281c4c2335d8cd963c6417840669255")
             throw new Error();
           if (version !== sequence) return;
           if (local) URL.revokeObjectURL(local);

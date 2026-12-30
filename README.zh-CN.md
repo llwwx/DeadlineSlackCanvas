@@ -14,9 +14,9 @@
 
 时长使用相同单位，仅考虑依赖顺序，不模拟资源争抢。 [查看输入](examples/fixture.json) · [核对结果](examples/deadline-plan.json)
 
-**上一版界面演示** · [下载演示视频 · 31.7 秒 · 1080p · 2.9 MB](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-slack-canvas-demo.mp4) · [双语字幕](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-slack-canvas-demo.vtt) · [实测导出 `deadline-plan.json`](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-plan.json) · [发布页](https://github.com/llwwx/DeadlineSlackCanvas/releases/tag/demo-20261230)
+[下载演示视频 · 37.6 秒 · 1080p · 3.2 MB](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/showcase-20261230/deadline-slack-canvas-demo.mp4) · [双语字幕](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/showcase-20261230/deadline-slack-canvas-demo.vtt) · [实测导出 `deadline-plan.json`](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/showcase-20261230/deadline-plan.json) · [发布页](https://github.com/llwwx/DeadlineSlackCanvas/releases/tag/showcase-20261230)
 
-<a href="https://github.com/llwwx/DeadlineSlackCanvas/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="压缩哪项任务才能按时交付？" width="880"></a>
+<a href="https://github.com/llwwx/DeadlineSlackCanvas/releases/tag/showcase-20261230"><img src="assets/preview.webp" alt="压缩哪项任务才能按时交付？" width="100%"></a>
 
 解压仓库后，双击 [assets/watch.html](assets/watch.html) 可按章节播放，也可选取已下载的 MP4 离线观看。
 

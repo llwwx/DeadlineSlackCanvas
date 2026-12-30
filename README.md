@@ -14,9 +14,9 @@
 
 Durations share one unit. Precedence is enforced, resource contention is outside the model. [See the input](examples/fixture.json) · [Check the result](examples/deadline-plan.json)
 
-**Earlier interface** · [Download demo · 31.7 s · 1080p · 2.9 MB](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-slack-canvas-demo.mp4) · [Bilingual captions](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-slack-canvas-demo.vtt) · [Actual export `deadline-plan.json`](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-plan.json) · [Release](https://github.com/llwwx/DeadlineSlackCanvas/releases/tag/demo-20261230)
+[Download demo · 37.6 s · 1080p · 3.2 MB](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/showcase-20261230/deadline-slack-canvas-demo.mp4) · [Bilingual captions](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/showcase-20261230/deadline-slack-canvas-demo.vtt) · [Actual export `deadline-plan.json`](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/showcase-20261230/deadline-plan.json) · [Release](https://github.com/llwwx/DeadlineSlackCanvas/releases/tag/showcase-20261230)
 
-<a href="https://github.com/llwwx/DeadlineSlackCanvas/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="Which task can actually rescue a late schedule?" width="880"></a>
+<a href="https://github.com/llwwx/DeadlineSlackCanvas/releases/tag/showcase-20261230"><img src="assets/preview.webp" alt="Which task can actually rescue a late schedule?" width="100%"></a>
 
 Open [assets/watch.html](assets/watch.html) in your local copy to play by chapter or watch a downloaded MP4 offline.
 
