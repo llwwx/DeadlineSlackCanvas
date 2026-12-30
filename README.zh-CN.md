@@ -1,28 +1,30 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="DeadlineSlackCanvas · 找出真正能提前完工的任务。" width="730">
-
-**找出真正能提前完工的任务。**
-
-<img src="assets/badges.zh-CN.svg" alt="Node.js 22+ · 0BSD">
+<img src="assets/banner.zh-CN.svg" width="100%" alt="DeadlineSlackCanvas · 缩短哪一步，才能提前完工？">
 
 [English](README.md) · **简体中文** · [下载 ZIP](https://github.com/llwwx/DeadlineSlackCanvas/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/DeadlineSlackCanvas/actions/workflows/ci.yml) · [反馈问题](https://github.com/llwwx/DeadlineSlackCanvas/issues)
 
-[使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
+**反推赶上截止时间需要缩短多少工期，识别单个任务再提速也救不了的关键路径。**
 
 </div>
 
-**1 分钟上手** · [下载并解压](https://github.com/llwwx/DeadlineSlackCanvas/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example A**。全程在浏览器本地运行。
-
-发布期限为 **13** 时，示例 A 只需把 Train 从 9 缩到 **7**。将倍率设为 0.5，完工时间从 15 变为 12。切到示例 B，可以看到只缩短 Review 仍会逾期 2 个时间单位。
+> **1 分钟上手** · [下载并解压](https://github.com/llwwx/DeadlineSlackCanvas/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example A · Reachable**。全程离线。
+>
+> 发布期限为 **13** 时，示例 A 只需把 Train 从 9 缩到 **7**。将倍率设为 0.5，完工时间从 15 变为 12。切到示例 B，可以看到只缩短 Review 仍会逾期 2 个时间单位。
 
 时长使用相同单位，仅考虑依赖顺序，不模拟资源争抢。 [查看输入](examples/fixture.json) · [核对结果](examples/deadline-plan.json)
 
-[下载演示视频 · 31.7 秒 · 1080p · 2.9 MB](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-slack-canvas-demo.mp4) · [双语字幕](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-slack-canvas-demo.vtt) · [实测导出 `deadline-plan.json`](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-plan.json) · [发布页](https://github.com/llwwx/DeadlineSlackCanvas/releases/tag/demo-20261230)
+**上一版界面演示** · [下载演示视频 · 31.7 秒 · 1080p · 2.9 MB](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-slack-canvas-demo.mp4) · [双语字幕](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-slack-canvas-demo.vtt) · [实测导出 `deadline-plan.json`](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-plan.json) · [发布页](https://github.com/llwwx/DeadlineSlackCanvas/releases/tag/demo-20261230)
 
 <a href="https://github.com/llwwx/DeadlineSlackCanvas/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="压缩哪项任务才能按时交付？" width="880"></a>
 
 解压仓库后，双击 [assets/watch.html](assets/watch.html) 可按章节播放，也可选取已下载的 MP4 离线观看。
+
+<div align="center">
+
+[使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
+
+</div>
 
 ## 使用场景
 
@@ -38,7 +40,9 @@
 
 1. [下载并解压 ZIP](https://github.com/llwwx/DeadlineSlackCanvas/archive/refs/heads/main.zip)，在解压目录内双击 [index.html](index.html)。页面可独立离线运行，无需安装 Node.js、注册账号或启动服务器。
 2. 将 **Target duration multiplier** 保持为 `0.5`。**Example A** 缩短 Train，完工时间为 12。**Example B** 缩短 Review，完工时间仍为 15。两者截止时间均为 13。
-3. 用 **Open local JSON** 载入本地 JSON，也可直接修改输入框。点击 **Analyze**，再用 **Download report** 保存 `report.json`。
+3. 用 **Open JSON** 载入本地 JSON，也可直接修改输入框。点击 **Analyze**，再用 **Download report** 保存 `report.json`。
+
+**读图提示** · 切换 **Original duration** 和 **Zero duration**。即使训练不耗时，仍需等待评审。圆点标出调整后的关键任务。
 
 [示例 A](examples/fixture.json) · [示例 B](examples/variant.json) · [浏览器截图](assets/demo.png)
 
@@ -135,6 +139,8 @@ if (r.summary.deadline_slack < 0) process.exitCode = 1;
 示例使用合成数据。浏览器打开的文件上限为 3,000,000 字节。输入在当前标签页内处理，导出的报告可能包含输入值。请使用唯一的 JSON 键和有限数值。编辑器使用 JavaScript 的 `JSON.parse`，重复键只保留最后一个值。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Node.js 22+ · 0BSD">
 
 [CI](.github/workflows/ci.yml) 覆盖 Linux、Windows、macOS 及 Node.js 22、24，无需安装第三方包。
 

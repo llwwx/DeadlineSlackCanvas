@@ -1,28 +1,30 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="DeadlineSlackCanvas · Find the task that can move the finish date." width="730">
-
-**Find the task that can move the finish date.**
-
-<img src="assets/badges.svg" alt="Node.js 22+ · 0BSD">
+<img src="assets/banner.svg" width="100%" alt="DeadlineSlackCanvas · Which task can move the finish date?">
 
 **English** · [简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/llwwx/DeadlineSlackCanvas/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/DeadlineSlackCanvas/actions/workflows/ci.yml) · [Issues](https://github.com/llwwx/DeadlineSlackCanvas/issues)
 
-[Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
+**Find how much a task must shrink to meet a deadline. See when another critical path makes the target impossible.**
 
 </div>
 
-**One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/DeadlineSlackCanvas/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example A**. The page runs locally in your browser.
-
-Plan a release due at **13**. In Example A, cutting Train from 9 to **7** is enough. Set the multiplier to 0.5 and the finish moves from 15 to 12. Switch to Example B to see why shortening Review alone misses by 2.
+> **One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/DeadlineSlackCanvas/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example A · Reachable**. Everything runs offline.
+>
+> Plan a release due at **13**. In Example A, cutting Train from 9 to **7** is enough. Set the multiplier to 0.5 and the finish moves from 15 to 12. Switch to Example B to see why shortening Review alone misses by 2.
 
 Durations share one unit. Precedence is enforced, resource contention is outside the model. [See the input](examples/fixture.json) · [Check the result](examples/deadline-plan.json)
 
-[Download demo · 31.7 s · 1080p · 2.9 MB](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-slack-canvas-demo.mp4) · [Bilingual captions](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-slack-canvas-demo.vtt) · [Actual export `deadline-plan.json`](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-plan.json) · [Release](https://github.com/llwwx/DeadlineSlackCanvas/releases/tag/demo-20261230)
+**Earlier interface** · [Download demo · 31.7 s · 1080p · 2.9 MB](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-slack-canvas-demo.mp4) · [Bilingual captions](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-slack-canvas-demo.vtt) · [Actual export `deadline-plan.json`](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-plan.json) · [Release](https://github.com/llwwx/DeadlineSlackCanvas/releases/tag/demo-20261230)
 
 <a href="https://github.com/llwwx/DeadlineSlackCanvas/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="Which task can actually rescue a late schedule?" width="880"></a>
 
 Open [assets/watch.html](assets/watch.html) in your local copy to play by chapter or watch a downloaded MP4 offline.
+
+<div align="center">
+
+[Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
+
+</div>
 
 ## Why it helps
 
@@ -38,7 +40,9 @@ A release needs both training and review. Cutting either duration in half sounds
 
 1. [Download and extract the ZIP](https://github.com/llwwx/DeadlineSlackCanvas/archive/refs/heads/main.zip). Open [index.html](index.html) **from the extracted folder**. The single page runs offline without Node.js, an account or a server.
 2. Keep **Target duration multiplier** at `0.5`. **Example A** shortens Train and finishes at 12. **Example B** shortens Review and still finishes at 15. Both have deadline 13.
-3. Use **Open local JSON** or edit the JSON directly, then click **Analyze**. **Download report** saves `report.json`.
+3. Use **Open JSON** or edit the JSON directly, then click **Analyze**. **Download report** saves `report.json`.
+
+**Reading the view** · Compare **Original duration** with **Zero duration**. Even with no training time, Review still has to finish. The dots mark critical tasks in the revised plan.
 
 [Example A](examples/fixture.json) · [Example B](examples/variant.json) · [Browser screenshot](assets/demo.png)
 
@@ -135,6 +139,8 @@ The model assumes unlimited parallel resources, fixed durations and finish-to-st
 The examples are synthetic. Files opened in the browser are limited to 3,000,000 bytes. Data stays in the tab until you save a report. Reports may contain your input values. Use distinct JSON keys and finite numbers. The editor uses JavaScript `JSON.parse` and duplicate keys keep the last value.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Node.js 22+ · 0BSD">
 
 [CI](.github/workflows/ci.yml) covers Node.js 22 and 24 on Linux, Windows and macOS. No packages are required.
 

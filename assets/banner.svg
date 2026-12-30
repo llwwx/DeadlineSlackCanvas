@@ -1,36 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title" lang="en">
-<title id="title">DeadlineSlackCanvas · Find the task that can move the finish date.</title>
-<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a1423"/><stop offset="1" stop-color="#14263a"/></linearGradient></defs>
-<rect x="0" y="0" width="960" height="280" rx="18" fill="url(#bg)" stroke="none" opacity="1"/>
-<path d="M555 0L429 280" stroke="#92d8ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M587 0L461 280" stroke="#92d8ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M619 0L493 280" stroke="#92d8ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M651 0L525 280" stroke="#92d8ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M683 0L557 280" stroke="#92d8ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M715 0L589 280" stroke="#92d8ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M747 0L621 280" stroke="#92d8ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M779 0L653 280" stroke="#92d8ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M811 0L685 280" stroke="#92d8ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M843 0L717 280" stroke="#92d8ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M875 0L749 280" stroke="#92d8ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M907 0L781 280" stroke="#92d8ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M939 0L813 280" stroke="#92d8ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M971 0L845 280" stroke="#92d8ff13" stroke-width="1" stroke-dasharray="none"/>
-<rect x="38" y="40" width="25" height="5" rx="2" fill="#92d8ff" stroke="none" opacity="1"/>
-<text x="76" y="48" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="700" letter-spacing="1.35" fill="#92d8ff">PROJECT PLANNING</text>
-<text x="36" y="120" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="44.19" font-weight="700" letter-spacing="-1.4" fill="#f6f9ff">DeadlineSlackCanvas</text>
-<text x="39" y="166" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.99" font-weight="400" letter-spacing="0" fill="#c2d2e4">Find the task that can move the finish date.</text>
-<rect x="40" y="205" width="119" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
-<text x="99.5" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">Task graph</text>
-<rect x="170" y="205" width="75" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
-<text x="207.5" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">Slack</text>
-<rect x="256" y="205" width="91" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
-<text x="301.5" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">What-if</text>
-<rect x="604" y="33" width="320" height="213" rx="14" fill="#0a1727" stroke="#36536e" opacity="1"/>
-<circle cx="632" cy="62" r="5" fill="#92d8ff"/>
-<text x="648" y="67" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="1" fill="#9db3ce">EXAMPLE  /  A</text>
-<text x="627" y="136" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="49.00" font-weight="700" letter-spacing="0" fill="#92d8ff">15 → 12</text>
-<text x="629" y="168" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">Finish time · Train × 0.5</text>
-<path d="M629 187L898 187" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<text x="630" y="220" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="15.00" font-weight="400" letter-spacing="0" fill="#9db3ce">fixture.json</text>
+<title id="title">DeadlineSlackCanvas · Which task can move the finish date?</title>
+<defs></defs>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="#242449" stroke="none" stroke-width="1" opacity="1"/>
+<path d="M548 0L548 280" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M574 0L574 280" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M600 0L600 280" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M626 0L626 280" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M652 0L652 280" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M678 0L678 280" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M704 0L704 280" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M730 0L730 280" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M756 0L756 280" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M782 0L782 280" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M808 0L808 280" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M834 0L834 280" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M860 0L860 280" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M886 0L886 280" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M912 0L912 280" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M938 0L938 280" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M964 0L964 280" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M548 0L968 0" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M548 26L968 26" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M548 52L968 52" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M548 78L968 78" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M548 104L968 104" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M548 130L968 130" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M548 156L968 156" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M548 182L968 182" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M548 208L968 208" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M548 234L968 234" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<path d="M548 260L968 260" fill="none" stroke="#988ADF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.17"/>
+<rect x="550" y="48" width="96" height="25" rx="6" fill="#B4A2F9" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="646" y="94" width="108" height="25" rx="6" fill="#9B8DEC" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="646" y="140" width="144" height="25" rx="6" fill="#99E1BE" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="790" y="186" width="48" height="25" rx="6" fill="#B4A2F9" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="646" y="94" width="216" height="25" rx="6" fill="none" stroke="#F2BE94" stroke-width="1.4" opacity="1"/>
+<path d="M608 75V148H644M791 152L809 152V183" fill="none" stroke="#D5D3ED" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M862 23L862 240" fill="none" stroke="#FFBC95" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1" stroke-dasharray="5 5"/>
+<text x="550" y="257" text-anchor="middle" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="14" font-weight="600" letter-spacing="0" fill="#FFFCFF" xml:space="preserve" style="white-space:pre;">0</text>
+<text x="646" y="257" text-anchor="middle" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="14" font-weight="600" letter-spacing="0" fill="#FFFCFF" xml:space="preserve" style="white-space:pre;">4</text>
+<text x="790" y="257" text-anchor="middle" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="14" font-weight="600" letter-spacing="0" fill="#FFFCFF" xml:space="preserve" style="white-space:pre;">10</text>
+<text x="862" y="257" text-anchor="middle" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="14" font-weight="600" letter-spacing="0" fill="#FFBC95" xml:space="preserve" style="white-space:pre;">13</text>
+<text x="910" y="257" text-anchor="middle" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="14" font-weight="600" letter-spacing="0" fill="#FFFCFF" xml:space="preserve" style="white-space:pre;">15</text>
+<g transform="translate(39 27) scale(0.92)" color="#C0B0FF" fill="none" stroke="#C0B0FF" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h10M10 16h14M16 25h12" stroke-width="4"/><path d="M21 3v26" stroke-width="1.6" stroke-dasharray="2 4"/></g>
+<text x="82" y="48" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="15" font-weight="650" letter-spacing="1" fill="#C0B0FF" xml:space="preserve" style="white-space:pre;">PROJECT PLANNING</text>
+<text x="38" y="128" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="49" font-weight="680" letter-spacing="-1.6" fill="#FFFCFF" xml:space="preserve" style="white-space:pre;">DeadlineSlackCanvas</text>
+<text x="41" y="171" text-anchor="start" font-family="Georgia,Times New Roman,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" letter-spacing="0" fill="#D5D3ED" xml:space="preserve" style="white-space:pre;">Which task can move the finish date?</text>
+<path d="M42 212L78 212" fill="none" stroke="#C0B0FF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="42" y="248" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="15" font-weight="500" letter-spacing="0" fill="#D5D3ED" xml:space="preserve" style="white-space:pre;">Deadline</text>
+<text x="272" y="248" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="17" font-weight="600" letter-spacing="0" fill="#C0B0FF" xml:space="preserve" style="white-space:pre;">13</text>
 </svg>
