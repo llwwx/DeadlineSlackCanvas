@@ -18,6 +18,12 @@ Plan a release due at **13**. In Example A, cutting Train from 9 to **7** is eno
 
 Durations share one unit. Precedence is enforced, resource contention is outside the model. [See the input](examples/fixture.json) · [Check the result](examples/deadline-plan.json)
 
+[Download demo · 31.7 s · 1080p · 2.9 MB](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-slack-canvas-demo.mp4) · [Bilingual captions](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-slack-canvas-demo.vtt) · [Actual export `deadline-plan.json`](https://github.com/llwwx/DeadlineSlackCanvas/releases/download/demo-20261230/deadline-plan.json) · [Release](https://github.com/llwwx/DeadlineSlackCanvas/releases/tag/demo-20261230)
+
+<a href="https://github.com/llwwx/DeadlineSlackCanvas/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="Which task can actually rescue a late schedule?" width="880"></a>
+
+Open [assets/watch.html](assets/watch.html) in your local copy to play by chapter or watch a downloaded MP4 offline.
+
 ## Why it helps
 
 A release needs both training and review. Cutting either duration in half sounds useful, but only one change moves the deadline margin.
