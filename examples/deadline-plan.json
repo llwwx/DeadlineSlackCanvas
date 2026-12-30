@@ -1,0 +1,17 @@
+{
+  "task": "Train",
+  "baseline_duration": 9,
+  "scenario_duration": 4.5,
+  "earliest_finish": 12,
+  "deadline": 13,
+  "possible": true,
+  "max_duration": 7,
+  "minimum_cut": 2,
+  "remaining_gap": 0,
+  "scenario_meets": true,
+  "critical": [
+    "Data",
+    "Review",
+    "Release"
+  ]
+}

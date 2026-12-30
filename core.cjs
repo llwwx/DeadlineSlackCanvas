@@ -87,7 +87,7 @@ function analyze(d, factor = 1) {
         finite(t.duration) &&
         t.duration >= 0 &&
         Array.isArray(t.deps) &&
-        t.deps.every(str) &&
+        Array.from(t.deps).every(str) &&
         new Set(t.deps).size === t.deps.length,
       "Invalid task",
     );
@@ -148,4 +148,62 @@ function render(r) {
   );
 }
 
-if (typeof module !== "undefined") module.exports = { analyze, render };
+// Every path either contains the target once or bypasses it entirely.
+// Its baseline deadline slack therefore gives the duration budget on target paths.
+function deadlinePlan(d, factor = 1) {
+  const { summary, details } = analyze(d, factor);
+  const target = details.base.find((t) => t.id === d.target);
+  const current = details.scenario.find((t) => t.id === d.target);
+  const fastest = analyze(d, 0).summary.scenario_finish;
+  const feasible = fastest <= d.deadline;
+  const limit = feasible ? Math.max(0, target.duration + target.deadline_slack) : null;
+  const reduction = feasible ? Math.max(0, target.duration - limit) : null;
+  return {
+    task: d.target,
+    baseline_duration: target.duration,
+    scenario_duration: current.duration,
+    earliest_finish: fastest,
+    deadline: d.deadline,
+    possible: feasible,
+    max_duration: limit,
+    minimum_cut: reduction,
+    remaining_gap: Math.max(0, fastest - d.deadline),
+    scenario_meets: summary.scenario_finish <= d.deadline,
+    critical: details.scenario
+      .filter(
+        (t) =>
+          Math.abs(t.deadline_slack - summary.deadline_slack) <=
+          1e-12 * Math.max(Math.abs(d.deadline), summary.scenario_finish),
+      )
+      .map((t) => t.id),
+  };
+}
+function renderPlan(x) {
+  const value = (v) => Number(v.toPrecision(7));
+  const lead = x.possible
+    ? "Cut at least <strong>" +
+      value(x.minimum_cut) +
+      "</strong> from the baseline · " +
+      esc(x.task) +
+      " ≤ " +
+      value(x.max_duration)
+    : "Even with zero duration, the schedule misses by <strong>" +
+      value(x.remaining_gap) +
+      "</strong>";
+  return (
+    '<div class="insight">' +
+    lead +
+    '<span class="accent">' +
+    (x.scenario_meets ? "On time" : "Late") +
+    "</span></div>" +
+    '<p class="helper">Earliest possible finish ' +
+    value(x.earliest_finish) +
+    " · Deadline " +
+    value(x.deadline) +
+    '</p><p class="helper">Critical now · ' +
+    x.critical.map(esc).join(" · ") +
+    "</p>"
+  );
+}
+
+if (typeof module !== "undefined") module.exports = { analyze, render, deadlinePlan, renderPlan };

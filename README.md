@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="DeadlineSlackCanvas · Find the task that can move the finish date." width="960">
+<img src="assets/banner.svg" alt="DeadlineSlackCanvas · Find the task that can move the finish date." width="730">
 
 **Find the task that can move the finish date.**
 
@@ -11,6 +11,12 @@
 [Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
 
 </div>
+
+**One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/DeadlineSlackCanvas/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example A**. The page runs locally in your browser.
+
+Plan a release due at **13**. In Example A, cutting Train from 9 to **7** is enough. Set the multiplier to 0.5 and the finish moves from 15 to 12. Switch to Example B to see why shortening Review alone misses by 2.
+
+Durations share one unit. Precedence is enforced, resource contention is outside the model. [See the input](examples/fixture.json) · [Check the result](examples/deadline-plan.json)
 
 ## Why it helps
 
@@ -31,6 +37,18 @@ A release needs both training and review. Cutting either duration in half sounds
 [Example A](examples/fixture.json) · [Example B](examples/variant.json) · [Browser screenshot](assets/demo.png)
 
 <img src="assets/demo.svg" alt="Node.js · fixture.json · Finish time · Train × 0.5" width="960">
+
+### Can this task meet the deadline?
+
+On **Example A**, click **Save deadline-plan.json** for the [separate diagnostic file](examples/deadline-plan.json). **Download report** still exports the original v1 report.
+
+A zero-duration run tests whether other branches block the deadline. If that run is already late, `minimum_cut` and `max_duration` are `null`. Otherwise the baseline duration plus its deadline slack sets the upper bound. The critical set follows the current multiplier and includes ties. Display precision is rounded. The exported data retains full numeric values.
+
+From the project root with Node.js 22 or newer, check `minimum_cut` for Example A using `deadlinePlan`. Expected output is `2`.
+
+```sh
+node -p "require('./core.cjs').deadlinePlan(require('./examples/fixture.json'), 0.5).minimum_cut"
+```
 
 ## How it works
 

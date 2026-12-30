@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="DeadlineSlackCanvas · 找出真正能提前完工的任务。" width="960">
+<img src="assets/banner.zh-CN.svg" alt="DeadlineSlackCanvas · 找出真正能提前完工的任务。" width="730">
 
 **找出真正能提前完工的任务。**
 
@@ -11,6 +11,12 @@
 [使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
 
 </div>
+
+**1 分钟上手** · [下载并解压](https://github.com/llwwx/DeadlineSlackCanvas/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example A**。全程在浏览器本地运行。
+
+发布期限为 **13** 时，示例 A 只需把 Train 从 9 缩到 **7**。将倍率设为 0.5，完工时间从 15 变为 12。切到示例 B，可以看到只缩短 Review 仍会逾期 2 个时间单位。
+
+时长使用相同单位，仅考虑依赖顺序，不模拟资源争抢。 [查看输入](examples/fixture.json) · [核对结果](examples/deadline-plan.json)
 
 ## 使用场景
 
@@ -31,6 +37,18 @@
 [示例 A](examples/fixture.json) · [示例 B](examples/variant.json) · [浏览器截图](assets/demo.png)
 
 <img src="assets/demo.zh-CN.svg" alt="Node.js · fixture.json · 完成时间 · Train × 0.5" width="960">
+
+### 单独缩短此任务能否按时完工
+
+在 **Example A** 下点击 **Save deadline-plan.json**，即可单独下载[示例明细](examples/deadline-plan.json)。**Download report** 仍导出原版 v1 报告。
+
+先将目标任务时长置零，检查其他分支是否妨碍按时完工。若仍逾期，`minimum_cut` 与 `max_duration` 均为 `null`。否则基准时长加上该任务的期限余量就是时长上限。关键任务随倍率变化，包含并列任务。页面数字有舍入，下载保留原数值。
+
+用 Node.js 22 或更高版本在仓库根目录调用 `deadlinePlan`，核对示例 A 的 `minimum_cut`，预期输出 `2`。
+
+```sh
+node -p "require('./core.cjs').deadlinePlan(require('./examples/fixture.json'), 0.5).minimum_cut"
+```
 
 ## 计算方法
 
